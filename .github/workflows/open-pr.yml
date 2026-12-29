@@ -1,0 +1,22 @@
+name: open-pr
+on:
+  workflow_dispatch:
+    inputs:
+      head: {required: true, type: string}
+      base: {required: true, type: string, default: main}
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  open:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD: ${{ inputs.head }}
+          BASE: ${{ inputs.base }}
+        run: |
+          echo "control: this token has no contents write"
+          SHA=$(gh api repos/$GITHUB_REPOSITORY/git/ref/heads/main --jq .object.sha)
+          gh api -X POST repos/$GITHUB_REPOSITORY/git/refs -f ref=refs/heads/ctl-$GITHUB_RUN_ID -f sha=$SHA || echo "CONTROL refused"
+          gh api -X POST repos/$GITHUB_REPOSITORY/pulls -f title="own test $HEAD" -f head="$HEAD" -f base="$BASE" --jq '.number,.user.login'
