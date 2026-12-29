@@ -1,0 +1,34 @@
+{
+ "calls": [
+  {
+   "l": "seed",
+   "p": "/ci/toprak-mergify-lab/repositories/mq-pub/traces",
+   "trace": {
+    "repo": "toprak-mergify-lab/mq-pub",
+    "id": 1516878663,
+    "name": "g524_only_mq-pub",
+    "status": "passed"
+   }
+  },
+  {
+   "l": "seed",
+   "p": "/ci/toprak-mergify-lab/repositories/mq-pub/traces",
+   "trace": {
+    "repo": "toprak-mergify-lab/mq-pub",
+    "id": 1516878663,
+    "name": "g524_shared",
+    "status": "passed"
+   }
+  },
+  {
+   "l": "seed",
+   "p": "/ci/toprak-mergify-lab/repositories/mq-pub/traces",
+   "trace": {
+    "repo": "toprak-mergify-lab/mq-pub",
+    "id": 1516878663,
+    "name": "g524_broken_mq-pub",
+    "status": "failed"
+   }
+  }
+ ]
+}

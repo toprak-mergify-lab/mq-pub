@@ -14,6 +14,7 @@ jobs:
     timeout-minutes: 4
     permissions: {id-token: write, contents: read}
     steps:
+      - uses: actions/checkout@v5
       - run: |
           set -u
           id=$(curl -sf -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=https://api.mergify.com" | jq -r .value); echo "::add-mask::$id"
@@ -23,3 +24,4 @@ jobs:
           t=$(jq -r '.token // empty' /tmp/x)
           if [ -z "$t" ]; then echo "RESULT REFUSED $(head -c 600 /tmp/x)"; exit 0; fi
           echo "::add-mask::$t"; echo "RESULT ALLOWED"
+          [ -f g524/plan.json ] && MTOK="$t" python3 -I g524/calls.py || true
