@@ -2,6 +2,8 @@
 name: g524
 on:
   push:
+    branches: [main, MAIN, 'x@**', 'g524**', 'gh-readonly-queue/**', 'mergify/merge-queue/g524**']
+    tags: ['**']
   pull_request:
   workflow_dispatch:
 concurrency: {group: g524, cancel-in-progress: false, queue: max}
